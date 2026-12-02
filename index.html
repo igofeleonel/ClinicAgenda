@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ClinicAgenda - Sistema de controle de consultas e atendimentos para clínicas médicas."
+    />
+    <title>ClinicAgenda - Controle de Consultas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo-principal"
+      >Pular para o conteúdo principal</a
+    >
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+        <div class="sidebar-logo">
+          <span class="logo-icone" aria-hidden="true">🩺</span>
+          <span class="logo-texto">ClinicAgenda</span>
+        </div>
+
+        <nav aria-label="Menu principal">
+          <ul class="menu">
+            <li>
+              <button
+                type="button"
+                class="menu-item ativo"
+                data-secao="dashboard"
+              >
+                <span aria-hidden="true">📊</span> <span>Dashboard</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item" data-secao="consultas">
+                <span aria-hidden="true">📋</span> <span>Consultas</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="menu-item" data-secao="formulario">
+                <span aria-hidden="true">➕</span> <span>Nova consulta</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="sidebar-fundo oculta" id="sidebar-fundo"></div>
+
+      <div class="area-principal">
+        <header class="cabecalho">
+          <button
+            type="button"
+            class="botao-menu"
+            id="botao-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+          >
+            ☰
+          </button>
+          <div class="cabecalho-titulos">
+            <h1>ClinicAgenda</h1>
+            <p>Controle de Consultas e Atendimentos</p>
+          </div>
+          <p class="cabecalho-data" id="data-hoje"></p>
+        </header>
+
+        <main id="conteudo-principal" class="conteudo" tabindex="-1">
+          <section
+            id="secao-dashboard"
+            class="secao"
+            aria-labelledby="titulo-dashboard"
+          >
+            <h2 id="titulo-dashboard">📊 Dashboard</h2>
+
+            <div class="cards">
+              <article class="card card-total">
+                <span class="card-icone" aria-hidden="true">🗂️</span>
+                <div>
+                  <p class="card-titulo">Total de consultas</p>
+                  <p class="card-valor" id="indicador-total">0</p>
+                </div>
+              </article>
+              <article class="card card-agendada">
+                <span class="card-icone" aria-hidden="true">🕒</span>
+                <div>
+                  <p class="card-titulo">Agendadas</p>
+                  <p class="card-valor" id="indicador-agendada">0</p>
+                </div>
+              </article>
+              <article class="card card-confirmada">
+                <span class="card-icone" aria-hidden="true">✅</span>
+                <div>
+                  <p class="card-titulo">Confirmadas</p>
+                  <p class="card-valor" id="indicador-confirmada">0</p>
+                </div>
+              </article>
+              <article class="card card-concluida">
+                <span class="card-icone" aria-hidden="true">🏁</span>
+                <div>
+                  <p class="card-titulo">Concluídas</p>
+                  <p class="card-valor" id="indicador-concluida">0</p>
+                </div>
+              </article>
+              <article class="card card-cancelada">
+                <span class="card-icone" aria-hidden="true">❌</span>
+                <div>
+                  <p class="card-titulo">Canceladas</p>
+                  <p class="card-valor" id="indicador-cancelada">0</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="painel">
+              <h3>Próximas consultas</h3>
+              <ul class="lista-proximas" id="lista-proximas"></ul>
+              <p class="texto-vazio oculta" id="proximas-vazio">
+                Nenhuma consulta futura agendada ou confirmada.
+              </p>
+            </div>
+          </section>
+
+          <section
+            id="secao-consultas"
+            class="secao oculta"
+            aria-labelledby="titulo-consultas"
+          >
+            <h2 id="titulo-consultas">📋 Consultas</h2>
+
+            <form
+              class="painel filtros"
+              id="form-filtros"
+              aria-label="Pesquisa e filtros"
+            >
+              <div class="campo">
+                <label for="filtro-busca">Buscar paciente</label>
+                <input
+                  type="search"
+                  id="filtro-busca"
+                  placeholder="Digite o nome do paciente"
+                />
+              </div>
+              <div class="campo">
+                <label for="filtro-especialidade">Especialidade</label>
+                <select id="filtro-especialidade">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="filtro-status">Status</label>
+                <select id="filtro-status">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="filtro-data">Data</label>
+                <input type="date" id="filtro-data" />
+              </div>
+              <div class="campo campo-botao">
+                <button
+                  type="button"
+                  class="botao botao-secundario"
+                  id="botao-limpar-filtros"
+                >
+                  🧹 Limpar filtros
+                </button>
+              </div>
+            </form>
+
+            <div class="painel">
+              <div class="painel-topo">
+                <p id="contador-resultados" aria-live="polite">0 consultas</p>
+                <button
+                  type="button"
+                  class="botao botao-primario"
+                  id="botao-nova-consulta"
+                >
+                  ➕ Nova consulta
+                </button>
+              </div>
+
+              <div class="tabela-container" id="tabela-container">
+                <table class="tabela">
+                  <caption class="so-leitor-de-tela">
+                    Lista de consultas cadastradas
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Paciente</th>
+                      <th scope="col">Especialidade</th>
+                      <th scope="col">Médico</th>
+                      <th scope="col">Consulta</th>
+                      <th scope="col">Data / Horário</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="corpo-tabela"></tbody>
+                </table>
+              </div>
+
+              <p class="texto-vazio oculta" id="tabela-vazia">
+                Nenhuma consulta encontrada.
+              </p>
+            </div>
+          </section>
+
+          <section
+            id="secao-formulario"
+            class="secao oculta"
+            aria-labelledby="titulo-formulario"
+          >
+            <h2 id="titulo-formulario">➕ Nova consulta</h2>
+
+            <form class="painel" id="form-consulta" novalidate>
+              <fieldset>
+                <legend>Dados do paciente</legend>
+                <div class="grade">
+                  <div class="campo campo-largo">
+                    <label for="campo-nome">Nome completo do paciente *</label>
+                    <input
+                      type="text"
+                      id="campo-nome"
+                      name="nome"
+                      required
+                      minlength="3"
+                      placeholder="Ex.: Maria da Silva"
+                    />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-telefone">Telefone *</label>
+                    <input
+                      type="tel"
+                      id="campo-telefone"
+                      name="telefone"
+                      required
+                      placeholder="(45) 99999-9999"
+                    />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-email">E-mail *</label>
+                    <input
+                      type="email"
+                      id="campo-email"
+                      name="email"
+                      required
+                      placeholder="paciente@email.com"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Endereço (opcional – preenchido pelo CEP)</legend>
+                <div class="grade">
+                  <div class="campo">
+                    <label for="campo-cep">CEP</label>
+                    <div class="campo-com-botao">
+                      <input
+                        type="text"
+                        id="campo-cep"
+                        name="cep"
+                        inputmode="numeric"
+                        placeholder="00000-000"
+                      />
+                      <button
+                        type="button"
+                        class="botao botao-secundario"
+                        id="botao-buscar-cep"
+                      >
+                        🔎 Buscar
+                      </button>
+                    </div>
+                  </div>
+                  <div class="campo campo-largo">
+                    <label for="campo-rua">Rua</label>
+                    <input type="text" id="campo-rua" name="rua" />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-bairro">Bairro</label>
+                    <input type="text" id="campo-bairro" name="bairro" />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-cidade">Cidade</label>
+                    <input type="text" id="campo-cidade" name="cidade" />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-uf">UF</label>
+                    <input type="text" id="campo-uf" name="uf" maxlength="2" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Dados da consulta</legend>
+                <div class="grade">
+                  <div class="campo">
+                    <label for="campo-especialidade"
+                      >Especialidade médica *</label
+                    >
+                    <select
+                      id="campo-especialidade"
+                      name="especialidade"
+                      required
+                    >
+                      <option value="" selected disabled>Selecione</option>
+                    </select>
+                  </div>
+                  <div class="campo">
+                    <label for="campo-medico">Nome do médico *</label>
+                    <input
+                      type="text"
+                      id="campo-medico"
+                      name="medico"
+                      required
+                      placeholder="Ex.: Dr. João Souza"
+                    />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-nome-consulta">Nome da consulta *</label>
+                    <input
+                      type="text"
+                      id="campo-nome-consulta"
+                      name="nomeConsulta"
+                      required
+                      placeholder="Ex.: Consulta de rotina"
+                    />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-data">Data da consulta *</label>
+                    <input type="date" id="campo-data" name="data" required />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-hora">Horário da consulta *</label>
+                    <input type="time" id="campo-hora" name="hora" required />
+                  </div>
+                  <div class="campo">
+                    <label for="campo-status">Status da consulta *</label>
+                    <select id="campo-status" name="status" required></select>
+                  </div>
+                  <div class="campo campo-total">
+                    <label for="campo-observacoes"
+                      >Observações adicionais (opcional)</label
+                    >
+                    <textarea
+                      id="campo-observacoes"
+                      name="observacoes"
+                      rows="3"
+                      placeholder="Ex.: Paciente com alergia a dipirona"
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="acoes-formulario">
+                <button
+                  type="submit"
+                  class="botao botao-primario"
+                  id="botao-salvar"
+                >
+                  💾 Salvar consulta
+                </button>
+                <button
+                  type="button"
+                  class="botao botao-secundario"
+                  id="botao-cancelar"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </section>
+        </main>
+
+        <footer class="rodape">
+          <p>ClinicAgenda &copy; 2026</p>
+        </footer>
+      </div>
+    </div>
+
+    <div
+      class="mensagem"
+      id="caixa-mensagem"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="./scirpt.js"></script>
+  </body>
+</html>
